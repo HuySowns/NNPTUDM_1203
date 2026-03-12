@@ -1,0 +1,105 @@
+### BASE URL
+@baseUrl = http://localhost:3000
+@contentType = application/json
+
+### ============= ROLE MANAGEMENT =============
+
+### 1. Tạo Role Admin
+POST {{baseUrl}}/api/v1/roles
+Content-Type: {{contentType}}
+
+{
+  "name": "Admin",
+  "description": "Quản trị viên hệ thống"
+}
+
+### 2. Tạo Role User
+POST {{baseUrl}}/api/v1/roles
+Content-Type: {{contentType}}
+
+{
+  "name": "User",
+  "description": "Người dùng bình thường"
+}
+
+### 3. Lấy tất cả Roles
+GET {{baseUrl}}/api/v1/roles
+
+### 4. Lấy Role theo ID (sao chép ID từ response trên)
+GET {{baseUrl}}/api/v1/roles/YOUR_ROLE_ID_HERE
+
+### 5. Cập nhật Role
+PUT {{baseUrl}}/api/v1/roles/YOUR_ROLE_ID_HERE
+Content-Type: {{contentType}}
+
+{
+  "description": "Cập nhật mô tả"
+}
+
+### ============= USER MANAGEMENT =============
+
+### 6. Tạo User (thay YOUR_ROLE_ID_HERE bằng ID role từ bước 1 hoặc 3)
+POST {{baseUrl}}/api/v1/users
+Content-Type: {{contentType}}
+
+{
+  "username": "john_doe",
+  "password": "password123",
+  "email": "john@example.com",
+  "fullName": "John Doe",
+  "role": "YOUR_ROLE_ID_HERE"
+}
+
+### 7. Tạo User thứ 2
+POST {{baseUrl}}/api/v1/users
+Content-Type: {{contentType}}
+
+{
+  "username": "jane_smith",
+  "password": "password456",
+  "email": "jane@example.com",
+  "fullName": "Jane Smith",
+  "role": "YOUR_ROLE_ID_HERE"
+}
+
+### 8. Lấy tất cả Users
+GET {{baseUrl}}/api/v1/users
+
+### 9. Lấy User theo ID (sao chép ID từ response bước 8)
+GET {{baseUrl}}/api/v1/users/YOUR_USER_ID_HERE
+
+### 10. Kích hoạt User (Enable)
+POST {{baseUrl}}/api/v1/users/enable
+Content-Type: {{contentType}}
+
+{
+  "email": "john@example.com",
+  "username": "john_doe"
+}
+
+### 11. Vô hiệu hóa User (Disable)
+POST {{baseUrl}}/api/v1/users/disable
+Content-Type: {{contentType}}
+
+{
+  "email": "john@example.com",
+  "username": "john_doe"
+}
+
+### 12. Cập nhật User
+PUT {{baseUrl}}/api/v1/users/YOUR_USER_ID_HERE
+Content-Type: {{contentType}}
+
+{
+  "fullName": "John Doe Updated",
+  "avatarUrl": "https://example.com/avatar.jpg"
+}
+
+### 13. Xoá User (Soft Delete)
+DELETE {{baseUrl}}/api/v1/users/YOUR_USER_ID_HERE
+
+### 14. Lấy tất cả Users theo Role (thay YOUR_ROLE_ID_HERE)
+GET {{baseUrl}}/api/v1/roles/YOUR_ROLE_ID_HERE/users
+
+### 15. Xoá Role
+DELETE {{baseUrl}}/api/v1/roles/YOUR_ROLE_ID_HERE
